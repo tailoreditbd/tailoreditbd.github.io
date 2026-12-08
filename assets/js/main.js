@@ -127,7 +127,7 @@
     selectedMobileCard?.classList.remove('is-tapped');
     selectedMobileCard = null;
   }
-  document.addEventListener('pointerup', event => {
+  document.addEventListener('pointerdown', event => {
     if(event.pointerType !== 'touch' || !window.matchMedia('(max-width:991.98px)').matches) return;
     const card = event.target.closest(mobileCards);
     const wasSelected = card === selectedMobileCard;
@@ -137,6 +137,7 @@
       card.classList.add('is-tapped');
     }
   });
+  document.addEventListener('pointercancel', clearMobileCard);
   window.matchMedia('(max-width:991.98px)').addEventListener('change', clearMobileCard);
 
   const year = document.getElementById('year');
