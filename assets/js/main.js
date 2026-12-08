@@ -140,6 +140,21 @@
   document.addEventListener('pointercancel', clearMobileCard);
   window.matchMedia('(max-width:991.98px)').addEventListener('change', clearMobileCard);
 
+  const faqSearch = document.getElementById('faqSearch');
+  if(faqSearch){
+    const faqItems = Array.from(document.querySelectorAll('#faqAcc .accordion-item'));
+    const emptyMessage = document.querySelector('.faq-empty');
+    faqSearch.addEventListener('input', () => {
+      const query = faqSearch.value.trim().toLowerCase();
+      let matches = 0;
+      faqItems.forEach(item => {
+        item.hidden = !item.textContent.toLowerCase().includes(query);
+        if(!item.hidden) matches++;
+      });
+      if(emptyMessage) emptyMessage.hidden = matches > 0;
+    });
+  }
+
   const year = document.getElementById('year');
   if(year) year.textContent = new Date().getFullYear();
 })();
