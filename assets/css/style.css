@@ -395,6 +395,21 @@ h3{font-size:1.04rem}
   .home-page .service-grid article:hover,.home-page .service-grid article:hover .service-icon,
   .home-page .service-grid article:hover>a::after{transform:none}
 }
+/* Expand desktop service cards over the grid without moving nearby cards. */
+@media(min-width:992px) and (hover:hover){
+  .home-page .service-grid{isolation:isolate}
+  .home-page .service-grid article{transform-origin:center center}
+  .home-page .service-grid article:nth-child(3n+1){transform-origin:left center}
+  .home-page .service-grid article:nth-child(3n){transform-origin:right center}
+  .home-page .service-grid article:hover{
+    z-index:10;
+    transform:translateY(-2px) scale(1.4);
+    box-shadow:0 30px 80px rgba(9,36,77,.35);
+  }
+}
+@media(min-width:992px) and (hover:hover) and (prefers-reduced-motion:reduce){
+  .home-page .service-grid article:hover{transform:scale(1.4)}
+}
 
 .journey-section,.affiliation-section{background:#f7f9fc}
 .logo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
