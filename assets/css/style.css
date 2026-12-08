@@ -475,7 +475,7 @@ body h2{
 }
 /* Use the available desktop width while preserving the mobile layout. */
 @media(min-width:992px){
-  .container{width:100%;max-width:none;padding-left:32px;padding-right:32px}
+  .container{width:100%;max-width:none;padding-left:64px;padding-right:64px}
   .hero-slider,.page-hero .hero-content{margin-left:0}
 }
 @media(max-width:767.98px){
