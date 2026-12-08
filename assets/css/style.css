@@ -473,6 +473,11 @@ body h2{
   padding-top:48px;
   padding-bottom:48px;
 }
+/* Use the available desktop width while preserving the mobile layout. */
+@media(min-width:992px){
+  .container{width:100%;max-width:none;padding-left:32px;padding-right:32px}
+  .hero-slider,.page-hero .hero-content{margin-left:0}
+}
 @media(max-width:767.98px){
   .home-page main>.section,
   .home-page main>.affiliation-section,
