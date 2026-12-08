@@ -44,6 +44,27 @@ h3{font-size:1.04rem}
 .navbar-brand img{display:block;width:176px;max-width:100%;height:auto;max-height:48px;object-fit:contain;flex:0 1 auto}
 .navbar .nav-link{font-size:.82rem;font-weight:700;color:#43516a;padding:.5rem .72rem}
 .navbar .nav-link:hover,.navbar .nav-link.active{color:var(--orange)}
+.nav-contact{display:flex;align-items:center;gap:16px}
+.nav-phone{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-size:.85rem;font-weight:700;color:var(--navy)}
+.nav-phone i{color:var(--orange)}
+.nav-phone:hover{color:var(--orange)}
+.nav-phone:focus-visible{outline:2px solid var(--orange);outline-offset:4px;border-radius:4px}
+@media(min-width:992px) and (max-width:1399.98px){
+  .nav-contact{flex-direction:row;gap:12px}
+  .nav-contact .nav-phone{font-size:.76rem}
+  .nav-contact .btn{font-size:.68rem;padding:.5rem .7rem;white-space:nowrap}
+  .navbar .nav-link{padding-left:.45rem;padding-right:.45rem;font-size:.76rem}
+}
+@media(min-width:992px) and (max-width:1199.98px){
+  .navbar .navbar-brand img{width:128px}
+  .navbar .nav-link{font-size:.65rem;padding-left:.3rem;padding-right:.3rem}
+  .nav-contact{gap:8px}
+  .nav-contact .nav-phone{font-size:.65rem;gap:5px}
+  .nav-contact .btn{font-size:.6rem;padding:.5rem .6rem}
+}
+@media(max-width:991.98px){
+  .nav-contact{align-items:flex-start;flex-direction:column;gap:14px;padding-top:14px;margin-top:8px;border-top:1px solid var(--line)}
+}
 .navbar-toggler{border:0;flex:0 0 auto;margin-left:auto}
 .navbar-toggler:focus{box-shadow:0 0 0 .16rem rgba(255,106,26,.18)}
 .navbar>.container{position:relative}
