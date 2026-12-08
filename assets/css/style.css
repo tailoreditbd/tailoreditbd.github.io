@@ -508,6 +508,14 @@ h3{font-size:1.04rem}
 .why-section{background:#fff}.why-section h2{font-size:clamp(2rem,3vw,3rem)}.why-section .btn{margin-top:26px}
 .why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.why-grid article{padding:22px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 34px rgba(9,36,77,.04)}.why-grid article:last-child{grid-column:span 2}
 .why-grid i{background:var(--orange)}
+.why-section h2+p{margin-top:20px}
+.why-illustration{overflow:hidden;border:1px solid #e5edf7;border-radius:24px;background:#f4f8fd;box-shadow:0 18px 48px rgba(9,36,77,.08)}
+.why-illustration img{display:block;width:100%;height:auto}
+.why-benefits{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:16px}
+.why-benefits li{display:flex;align-items:flex-start;gap:12px}
+.why-benefits i{color:var(--orange);flex-shrink:0;margin-top:2px}
+.why-benefits h3{color:var(--navy);font-size:.95rem}
+body .why-benefits p{font-size:.85rem;line-height:1.6;margin-top:4px}
 
 .cta-wrap{padding:78px 0;background:#fff}
 .cta-panel{padding:60px 68px;border-radius:16px;color:#fff;background:linear-gradient(118deg,rgba(6,24,50,.92),rgba(9,36,77,.78) 54%,rgba(177,63,28,.76)),url(../img/lets-grow-your-business-together.jpeg) center center/cover no-repeat;box-shadow:0 22px 60px rgba(9,36,77,.16)}
