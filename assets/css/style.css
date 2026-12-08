@@ -172,6 +172,8 @@ h3{font-size:1.04rem}
   transition:.2s ease;
 }
 .hero-dots button.active{width:32px;border-radius:999px;background:var(--orange)}
+.credentials-section{padding:32px 0;background:var(--soft)}
+.credentials-section .hero-stats{margin-top:0}
 .hero-stats{
   position:relative;
   z-index:3;
