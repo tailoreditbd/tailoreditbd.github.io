@@ -120,6 +120,25 @@
     });
   }
 
+  // Touch feedback keeps normal links working and never enlarges the cards.
+  const mobileCards = '.home-page .strength-section .small-card, .home-page .services-section .service-grid article, .home-page .client-slider .client-logo-card';
+  let selectedMobileCard = null;
+  function clearMobileCard(){
+    selectedMobileCard?.classList.remove('is-tapped');
+    selectedMobileCard = null;
+  }
+  document.addEventListener('pointerup', event => {
+    if(event.pointerType !== 'touch' || !window.matchMedia('(max-width:991.98px)').matches) return;
+    const card = event.target.closest(mobileCards);
+    const wasSelected = card === selectedMobileCard;
+    clearMobileCard();
+    if(card && !wasSelected){
+      selectedMobileCard = card;
+      card.classList.add('is-tapped');
+    }
+  });
+  window.matchMedia('(max-width:991.98px)').addEventListener('change', clearMobileCard);
+
   const year = document.getElementById('year');
   if(year) year.textContent = new Date().getFullYear();
 })();

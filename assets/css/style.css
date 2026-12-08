@@ -430,6 +430,23 @@ h3{font-size:1.04rem}
 .client-logo-card strong{font-size:1rem}
 .client-logo-card span{max-width:210px;line-height:1.55}
 .client-page-logo-grid{grid-template-columns:repeat(3,1fr)}
+.client-slider{--visible-clients:5;overflow:hidden;padding:10px 0; margin-top:8px}
+.client-slider-track{display:flex;width:max-content;animation:client-scroll 35s linear infinite}
+.client-slider-4 .client-slider-track{animation-direction:reverse;animation-duration:32s}
+.client-slider-group{display:flex;gap:24px;padding-right:24px}
+.client-slider .client-logo-card{
+  flex:0 0 auto;
+  width:clamp(200px,calc((100vw - 128px) / var(--visible-clients) - 24px),440px);
+  padding:20px;background:#fff;border:1px solid var(--line);border-radius:16px;
+  box-shadow:0 6px 18px rgba(9,36,77,.04);
+}
+.client-slider:hover .client-slider-track,.client-slider:focus-within .client-slider-track{animation-play-state:paused}
+@keyframes client-scroll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){
+  .client-slider{overflow-x:auto}
+  .client-slider-track{animation:none}
+  .client-slider-group[aria-hidden="true"]{display:none}
+}
 
 .review-card{min-height:245px;padding:28px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 32px rgba(9,36,77,.04)}
 .stars{color:var(--orange);margin-bottom:18px;letter-spacing:2px}.review-card p{margin-bottom:22px}.review-card strong{display:block;color:var(--navy)}.review-card span{color:var(--muted);font-size:.78rem}
@@ -638,6 +655,54 @@ body h2{
 }
 /* Use the available desktop width while preserving the mobile layout. */
 .hero-desktop-break{display:none}
+/* Mobile and tablet adjustments; desktop keeps its existing design. */
+@media(max-width:991.98px){
+  .home-page .strength-section .small-card.is-tapped{
+    background:var(--card-tint);border-color:var(--card-accent);
+    box-shadow:0 8px 22px rgba(9,36,77,.12);
+  }
+  .home-page .strength-section .small-card.is-tapped i{background:var(--card-accent);color:#fff;transform:rotate(-6deg)}
+  .home-page .strength-section .small-card.is-tapped::after{transform:scaleX(1)}
+  .home-page .services-section .service-grid article.is-tapped{background:var(--navy);border-color:var(--orange)}
+  .home-page .service-grid article.is-tapped h3{color:#fff}
+  .home-page .service-grid article.is-tapped p{color:#dbe6f5}
+  .home-page .service-grid article.is-tapped>a{color:#ffbd91}
+  .home-page .service-grid article.is-tapped::before{transform:scaleX(1)}
+  .home-page .client-slider .client-logo-card.is-tapped{background:#fff0e5;border-color:var(--orange)}
+  .home-page :is(.small-card,.service-grid article,.client-logo-card).is-tapped{animation:mobile-card-tap .35s ease}
+}
+@keyframes mobile-card-tap{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@media(prefers-reduced-motion:reduce){
+  .home-page :is(.small-card,.service-grid article,.client-logo-card).is-tapped{animation:none}
+}
+@media(max-width:991.98px){
+  .home-page :is(.strength-section,.services-section,.journey-section) .container{min-width:0}
+  .home-page :is(.strength-section,.services-section,.journey-section) :is(h2,h3,p){overflow-wrap:anywhere}
+  .home-page :is(.strength-section,.services-section,.journey-section) .container{
+    width:100%;max-width:100%;padding-left:24px;padding-right:24px;
+  }
+  .home-page :is(.strength-section,.services-section,.journey-section) .section-title{margin-bottom:32px}
+  .home-page .services-section .service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .home-page .services-section .service-grid article{min-width:0}
+  .home-page .services-section .service-grid article:hover{transform:none}
+  .home-page .strength-section .small-card{padding:24px;min-width:0}
+  .home-page .client-slider{width:100%;max-width:100%;min-width:0}
+  .home-page .client-slider .client-logo-card{width:220px;min-height:220px;padding:16px}
+  .home-page .client-slider-group{gap:16px;padding-right:16px}
+}
+@media(max-width:575.98px){
+  .home-page :is(.strength-section,.services-section,.journey-section) .container{padding-left:18px;padding-right:18px}
+  .home-page :is(.strength-section,.services-section,.journey-section) h2{font-size:clamp(21px,5.6vw,26px)!important;line-height:1.4}
+  .home-page :is(.strength-section,.services-section,.journey-section) .section-title>p:last-child{font-size:.9rem;line-height:1.7}
+  .home-page .services-section .service-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+  .home-page .services-section .service-grid article{min-height:0}
+  .home-page .strength-section .row{--bs-gutter-x:20px;--bs-gutter-y:20px}
+  .home-page .strength-section .small-card{height:auto;padding:24px}
+  .home-page .strength-section .small-card i{margin-bottom:20px}
+  .home-page :is(.strength-section,.services-section) article h3{font-size:1rem;line-height:1.5}
+  .home-page :is(.strength-section,.services-section) article p{font-size:.9rem;line-height:1.7}
+  .home-page .client-slider .client-logo-card{width:min(220px,calc(100vw - 64px))}
+}
 @media(min-width:992px){
   .hero-slide>.hero-heading{font-size:40px;line-height:1.3}
   .hero-desktop-break{display:initial}
