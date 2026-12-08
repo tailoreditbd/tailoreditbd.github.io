@@ -288,6 +288,45 @@ h3{font-size:1.04rem}
 }
 .small-card i,.why-grid i{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--navy);color:#fff;margin-bottom:16px}
 .small-card p,.why-grid p{margin-top:8px;font-size:.86rem}
+.strength-section .small-card{
+  --card-accent:#246bc1;
+  --card-tint:#eaf3ff;
+  position:relative;isolation:isolate;overflow:hidden;
+  height:100%;padding:34px;border:1px solid #e3eaf3;border-radius:22px;
+  background:linear-gradient(145deg,#fff 55%,var(--card-tint));
+  box-shadow:0 6px 24px rgba(9,36,77,.04);
+  transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;
+}
+.strength-section .row>div:nth-child(3n+2) .small-card{--card-accent:#d65a19;--card-tint:#fff0e5}
+.strength-section .row>div:nth-child(3n) .small-card{--card-accent:#137f70;--card-tint:#e7f7f1}
+.strength-section .small-card::after{
+  content:"";position:absolute;left:34px;right:34px;bottom:0;height:3px;
+  background:var(--card-accent);transform:scaleX(.15);transform-origin:left;
+  border-radius:4px;transition:transform .45s ease;
+}
+.strength-section .small-card i{
+  width:58px;height:58px;margin-bottom:28px;border-radius:17px;
+  font-size:25px;background:var(--card-tint);color:var(--card-accent);
+  border:1px solid rgba(9,36,77,.05);
+  transition:transform .35s ease,background .35s ease,color .35s ease,box-shadow .35s ease;
+}
+.strength-section .small-card h3{line-height:1.45;max-width:28ch}
+.strength-section .small-card p{margin-top:14px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .strength-section .small-card:hover{
+    transform:translateY(-8px);border-color:var(--card-accent);
+    box-shadow:0 22px 44px rgba(9,36,77,.11);
+  }
+  .strength-section .small-card:hover i{
+    transform:translateY(-3px) rotate(-6deg);background:var(--card-accent);color:#fff;
+    box-shadow:0 10px 22px rgba(9,36,77,.15);
+  }
+  .strength-section .small-card:hover::after{transform:scaleX(1)}
+}
+@media(prefers-reduced-motion:reduce){
+  .strength-section .small-card,.strength-section .small-card i,
+  .strength-section .small-card::after{transition:none}
+}
 
 .services-section{background:#fff}
 .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 34px}
