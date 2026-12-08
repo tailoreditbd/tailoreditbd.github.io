@@ -142,8 +142,9 @@
 
   const faqSearch = document.getElementById('faqSearch');
   if(faqSearch){
-    const faqItems = Array.from(document.querySelectorAll('#faqAcc .accordion-item'));
-    const emptyMessage = document.querySelector('.faq-empty');
+    const faqSection = faqSearch.closest('.faq-section');
+    const faqItems = Array.from(faqSection.querySelectorAll('.accordion-item'));
+    const emptyMessage = faqSection.querySelector('.faq-empty');
     faqSearch.addEventListener('input', () => {
       const query = faqSearch.value.trim().toLowerCase();
       let matches = 0;
