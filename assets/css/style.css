@@ -1,8 +1,8 @@
 :root{
-  --font-site:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --font-heading-weight:900;
-  --font-paragraph-size:1.05rem;
-  --font-button-weight:800;
+  --font-site:"Libre Baskerville",Georgia,"Times New Roman",serif;
+  --font-heading-weight:700;
+  --font-paragraph-size:1rem;
+  --font-button-weight:700;
   --navy:#09244d;
   --navy-2:#061832;
   --blue:#123f75;
@@ -426,12 +426,13 @@ h3{font-size:1.04rem}
   .navbar-brand img{width:min(136px,100%)}
 }
 
-/* Shared typography follows the homepage slider across every page. */
+/* Consistent, readable typography across every page. */
 body :is(h1,h2,h3,h4,h5,h6),body .hero-heading{
   font-family:var(--font-site);
   font-weight:var(--font-heading-weight);
   font-style:normal;
   letter-spacing:0;
+  line-height:1.3;
   text-transform:none;
 }
 body p:not(.hero-pill):not(.kicker){
@@ -439,7 +440,7 @@ body p:not(.hero-pill):not(.kicker){
   font-size:var(--font-paragraph-size);
   font-weight:400;
   font-style:normal;
-  line-height:1.65;
+  line-height:1.75;
   letter-spacing:0;
 }
 body .btn{
@@ -454,6 +455,8 @@ body .btn{
 body button{
   font-family:var(--font-site);
 }
+body .navbar .nav-link{font-weight:700}
+body :is(.hero-pill,.kicker,.services-mega-title){font-weight:700}
 body h1{
   font-size:34px!important;
 }
@@ -474,7 +477,10 @@ body h2{
   padding-bottom:48px;
 }
 /* Use the available desktop width while preserving the mobile layout. */
+.hero-desktop-break{display:none}
 @media(min-width:992px){
+  .hero-slide>.hero-heading{font-size:40px;line-height:1.3}
+  .hero-desktop-break{display:initial}
   .container{width:100%;max-width:none;padding-left:64px;padding-right:64px}
   .hero-slider,.page-hero .hero-content{margin-left:0}
 }
