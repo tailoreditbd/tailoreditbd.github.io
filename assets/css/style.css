@@ -811,21 +811,12 @@ body h2{
 @media(min-width:992px){
   .hero-slide>.hero-heading{font-size:40px;line-height:1.3}
   .hero-desktop-break{display:initial}
-  .container{width:100%;max-width:1440px;padding-left:clamp(32px,4vw,64px);padding-right:clamp(32px,4vw,64px)}
+  .container{width:100%;max-width:none;padding-left:64px;padding-right:64px}
   .hero-slider,.page-hero .hero-content{margin-left:0}
 }
-/* Keep tablet content aligned and grid items inside their columns. */
+/* Show the compact 90% scale at normal browser zoom on tablets and computers. */
 @media(min-width:768px){
-  :is(.service-grid,.logo-grid,.service-detail-grid,.client-story-grid,.why-grid)>*{min-width:0;overflow-wrap:break-word}
-  .service-grid,.service-detail-grid,.client-story-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-@media(min-width:768px) and (max-width:991.98px){
-  .container,
-  .home-page :is(.strength-section,.services-section,.journey-section) .container{
-    width:100%;max-width:960px;padding-left:32px;padding-right:32px;
-  }
-  .service-grid,.service-detail-grid,.client-story-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hero-slide>.hero-heading{font-size:36px;line-height:1.3}
+  html{zoom:.9}
 }
 @media(max-width:767.98px){
   .home-page main>.section,
